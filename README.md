@@ -12,7 +12,7 @@ Este proyecto es un servicio web desarrollado en Go que procesa texto utilizando
 
 1. Clona el repositorio:
    ```
-   git clone <url-del-repositorio>
+   git clone https://github.com/sebas17sf/prueba-go-fullstack
    cd servicio_ia
    ```
 
