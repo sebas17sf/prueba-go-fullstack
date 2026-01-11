@@ -1,0 +1,62 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "API para procesar texto con IA",
+        "title": "Servicio IA API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/procesar": {
+            "post": {
+                "description": "Envía un texto para ser procesado por IA",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "summary": "Procesar texto",
+                "parameters": [
+                    {
+                        "description": "Texto a procesar",
+                        "name": "solicitud",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.SolicitudTexto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.RespuestaTexto"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "models.RespuestaTexto": {
+            "type": "object",
+            "properties": {
+                "resultado": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.SolicitudTexto": {
+            "type": "object",
+            "properties": {
+                "texto": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,40 @@
+basePath: /
+definitions:
+  models.RespuestaTexto:
+    properties:
+      resultado:
+        type: string
+    type: object
+  models.SolicitudTexto:
+    properties:
+      texto:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API para procesar texto con IA
+  title: Servicio IA API
+  version: "1.0"
+paths:
+  /procesar:
+    post:
+      consumes:
+      - application/json
+      description: Envía un texto para ser procesado por IA
+      parameters:
+      - description: Texto a procesar
+        in: body
+        name: solicitud
+        required: true
+        schema:
+          $ref: '#/definitions/models.SolicitudTexto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.RespuestaTexto'
+      summary: Procesar texto
+swagger: "2.0"
